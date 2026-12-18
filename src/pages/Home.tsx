@@ -22,7 +22,7 @@ const roles = [
 ];
 
 const highlights = [
-  { label: "Academic Focus", value: "Electronic & CS (4th Yr)" },
+  { label: "Degree", value: "Electronic & CS (Awaiting Graduation)" },
   { label: "Selected Projects", value: "9+ Systems & Interfaces" },
   { label: "Recent Honor", value: "IEEE SDG Sprints Winner" },
   { label: "Core Craft", value: "AI • UI/UX • Motion" },
@@ -74,7 +74,7 @@ export default function HomePage() {
           <div className="lg:col-span-7 text-center lg:text-left hero-fade-in">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 text-xs sm:text-sm text-amber-200 font-medium mb-6">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Electronic &amp; Computer Science Undergraduate</span>
+              <span>Electronic &amp; Computer Science Graduate • Awaiting Graduation</span>
             </div>
 
             <p className="text-sm sm:text-base uppercase tracking-[0.25em] text-stone-400 font-semibold mb-2">

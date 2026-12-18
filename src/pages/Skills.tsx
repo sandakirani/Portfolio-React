@@ -171,23 +171,25 @@ export default function Skills() {
           })}
         </div>
 
-        {/* Clean Symmetrical Grid (No category headers, crisp typography) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 sm:gap-x-8 gap-y-5">
+        {/* Compact wrapped chips on mobile (< sm) to avoid tall 2-col lists; 3/4-col editorial grid on sm+ */}
+        <div className="flex flex-wrap gap-2.5 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-x-8 sm:gap-y-5">
           {visibleSkills.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.name}
-                className="group flex items-center gap-3.5 pb-4 border-b border-white/10 hover:border-amber-400/60 transition-colors"
+                className="group inline-flex sm:flex items-center gap-2 sm:gap-3.5 px-3 py-1.5 sm:px-0 sm:py-0 sm:pb-4 rounded-full sm:rounded-none border border-white/15 sm:border-0 sm:border-b sm:border-white/10 hover:border-amber-400/60 transition-colors"
               >
-                <div className="w-9 h-9 rounded-full border border-white/10 group-hover:border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0 transition-colors">
-                  <Icon className="w-4 h-4" />
+                <div className="sm:w-9 sm:h-9 sm:rounded-full sm:border sm:border-white/10 sm:group-hover:border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0 transition-colors">
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm sm:text-[15px] font-semibold text-white truncate">
+                  <p className="text-xs sm:text-sm md:text-[15px] font-semibold text-white sm:truncate">
                     {item.name}
                   </p>
-                  <p className="text-xs text-stone-400 truncate">{item.tag}</p>
+                  <p className="hidden sm:block text-xs text-stone-400 truncate">
+                    {item.tag}
+                  </p>
                 </div>
               </div>
             );
