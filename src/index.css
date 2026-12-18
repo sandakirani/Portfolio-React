@@ -61,11 +61,13 @@
 }
 
 .animate-marquee {
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 52s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee-reverse {
-  animation: marquee-scroll-reverse 38s linear infinite;
+  animation: marquee-scroll-reverse 56s linear infinite;
+  will-change: transform;
 }
 
 .marquee-wrapper:hover .animate-marquee,

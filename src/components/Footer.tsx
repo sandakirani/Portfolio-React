@@ -1,9 +1,4 @@
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaGithub,
-} from "react-icons/fa";
+import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { ArrowUpRight } from "lucide-react";
 
 const socialLinks = [
@@ -16,16 +11,6 @@ const socialLinks = [
     href: "https://github.com/sandakirani",
     icon: FaGithub,
     label: "GitHub",
-  },
-  {
-    href: "https://www.instagram.com/_sandakirani_/",
-    icon: FaInstagram,
-    label: "Instagram",
-  },
-  {
-    href: "https://web.facebook.com/vihangi.sandakirani.9",
-    icon: FaFacebookF,
-    label: "Facebook",
   },
 ];
 
