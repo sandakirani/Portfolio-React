@@ -1,171 +1,17 @@
-.skill-contain {
-  position: relative;
-  text-align: center;
-  margin-top: 100px;
-}
-
-.skill-heading {
-  font-weight: bold;
-  font-size: 80px;
-  font-family: "Playfair Display", serif;
-  color: white;
-}
-
-.skill-subheading {
-  font-size: 100px;
-  color: rgb(31, 30, 30);
-  font-weight: bold;
-  margin-top: 0px;
-  margin-bottom: 100px;
-}
-
 .skill-box {
   width: 100%;
-  height: 600px;
-  margin-top: -150px;
+  height: 360px;
   position: relative;
-  z-index: 1;
 }
 
-.skill-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 50px;
-  margin: -50px 0 20px 0;
-  position: relative;
-  z-index: 2;
-}
-
-.skill-buttons button {
-  padding: 10px 20px;
-  font-size: 20px;
-  border: none;
-  border-radius: 8px;
-  background: #333;
-  color: white;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.skill-buttons button:hover {
-  background: #555;
-}
-
-/* ---------------- RESPONSIVE DESIGN ---------------- */
-
-/* Large tablets / small laptops */
-@media (max-width: 1200px) {
-  .skill-heading {
-    font-size: 60px;
-  }
-
-  .skill-subheading {
-    font-size: 80px;
-    margin-bottom: 80px;
-  }
-
-  .skill-box {
-    height: 500px;
-    margin-top: -120px;
-  }
-
-  .skill-buttons {
-    gap: 40px;
-    margin-top: 10px;
-  }
-
-  .skill-buttons button {
-    font-size: 20px;
-    padding: 8px 16px;
-  }
-}
-
-/* Tablets */
 @media (max-width: 992px) {
-  .skill-heading {
-    font-size: 50px;
-    margin-top: 100px;
-  }
-
-  .skill-subheading {
-    font-size: 65px;
-    margin-bottom: 60px;
-  }
-
-  .skill-box {
-    height: 450px;
-    margin-top: -100px;
-  }
-
-  .skill-buttons {
-    gap: 30px;
-    margin-top: 20px;
-  }
-
-  .skill-buttons button {
-    font-size: 18px;
-    padding: 7px 14px;
-  }
-}
-
-/* Mobile devices */
-@media (max-width: 768px) {
-  .skill-contain {
-    margin-top: 30px;
-  }
-
-  .skill-heading {
-    font-size: 40px;
-    margin-top: 60px;
-  }
-
-  .skill-subheading {
-    font-size: 50px;
-    margin-bottom: 40px;
-  }
-
   .skill-box {
     height: 300px;
-    margin-top: -80px;
-  }
-
-  .skill-buttons {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 30px;
-  }
-
-  .skill-buttons button {
-    font-size: 15px;
-    padding: 6px 12px;
   }
 }
 
-/* Small mobile devices */
-@media (max-width: 480px) {
-  .skill-heading {
-    font-size: 30px;
-    margin-top: 30px;
-  }
-
-  .skill-subheading {
-    font-size: 35px;
-    margin-bottom: 30px;
-  }
-
+@media (max-width: 640px) {
   .skill-box {
-    height: 200px;
-    margin-top: -60px;
-  }
-
-  .skill-buttons {
-    gap: 10px;
-    margin-top: 25px;
-  }
-
-  .skill-buttons button {
-    font-size: 12px;
-    padding: 5px 10px;
+    height: 240px;
   }
 }

@@ -3,146 +3,108 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaGithub,
-  FaHeart,
 } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
+
+const socialLinks = [
+  {
+    href: "https://www.linkedin.com/in/vihangi-sandakirani",
+    icon: FaLinkedinIn,
+    label: "LinkedIn",
+  },
+  {
+    href: "https://github.com/sandakirani",
+    icon: FaGithub,
+    label: "GitHub",
+  },
+  {
+    href: "https://www.instagram.com/_sandakirani_/",
+    icon: FaInstagram,
+    label: "Instagram",
+  },
+  {
+    href: "https://web.facebook.com/vihangi.sandakirani.9",
+    icon: FaFacebookF,
+    label: "Facebook",
+  },
+];
 
 export default function Footer() {
   return (
-    <>
-      {/* Main Footer Section */}
-      <footer
-        className="
-          w-full 
-          relative
-          overflow-hidden
-          mt-24
-        "
-      >
-        {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-r from-teal-900/30 via-blue-900/20 to-purple-900/30"></div>
-        
-        {/* Glow effect */}
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-        
-        <div
-          className="
-            relative
-            backdrop-blur-xl 
-            bg-white/5
-            border-t border-white/20
-            border-b border-white/10
-            shadow-[0_-20px_50px_-12px_rgba(0,0,0,0.5)]
-            flex flex-col items-center justify-center 
-            py-10 px-4
-          "
-        >
-          {/* Decorative line above */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-400/50 to-transparent"></div>
-          
-          {/* Social Icons Container */}
-          <div
-            className="
-              flex flex-wrap justify-center items-center 
-              gap-8 sm:gap-10 md:gap-12 
-              mb-6
-            "
-          >
-            {[
-              {
-                href: "https://web.facebook.com/vihangi.sandakirani.9",
-                icon: <FaFacebookF />,
-                color: "hover:text-[#1877f2]",
-                label: "Facebook",
-              },
-              {
-                href: "https://www.instagram.com/_sandakirani_/",
-                icon: <FaInstagram />,
-                color: "hover:text-[#e4405f]",
-                label: "Instagram",
-              },
-              {
-                href: "https://www.linkedin.com/in/vihangi-sandakirani",
-                icon: <FaLinkedinIn />,
-                color: "hover:text-[#0a66c2]",
-                label: "LinkedIn",
-              },
-              {
-                href: "https://github.com/sandakirani",
-                icon: <FaGithub />,
-                color: "hover:text-[#ffffff]",
-                label: "GitHub",
-              },
-            ].map((social, index) => (
-              <a
-                key={index}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative"
-                aria-label={social.label}
-              >
-                {/* Glow effect on hover */}
-                <div className="absolute inset-0 rounded-full bg-white/0 group-hover:bg-white/10 transition-all duration-300 scale-150 blur-xl"></div>
-                
-                {/* Icon */}
-                <div
-                  className={`
-                    text-white/80 
-                    text-[22px] sm:text-[26px] md:text-[32px] 
-                    transition-all duration-300 
-                    transform group-hover:scale-125 group-hover:-translate-y-1
-                    ${social.color}
-                    relative z-10
-                  `}
-                >
-                  {social.icon}
-                </div>
-                
-                {/* Tooltip */}
-                <span className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-white/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-                  {social.label}
-                </span>
-              </a>
-            ))}
+    <footer className="relative pt-16 pb-10 px-4 sm:px-6 lg:px-10 border-t border-white/10 bg-[#060608]">
+      <div className="max-w-7xl mx-auto">
+        {/* Collaboration CTA Card */}
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-400/10 via-white/[0.03] to-yellow-500/10 border border-white/10 p-8 sm:p-12 text-center mb-14 shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
+            Get in Touch
           </div>
 
-          {/* Divider with heart */}
-          <div className="flex items-center justify-center gap-3 my-4">
-            <div className="h-px bg-gradient-to-r from-transparent to-white/20 w-16"></div>
-            <FaHeart className="text-teal-400/60 text-xs animate-pulse" />
-            <div className="h-px bg-gradient-to-l from-transparent to-white/20 w-16"></div>
-          </div>
+          <h2 className="font-['Playfair_Display'] font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
+            Let&apos;s Build Something Intelligent
+          </h2>
 
-          {/* Quote / Tagline */}
-          <p className="text-white/40 text-xs sm:text-sm text-center max-w-md mx-auto font-light italic">
-            "Building intelligent experiences with heart and code"
+          <p className="mt-4 text-sm sm:text-base text-stone-300/90 max-w-xl mx-auto leading-relaxed">
+            Open to AI/ML engineering internships, UI/UX design collaborations,
+            and innovative 3D web projects. Reach out directly on LinkedIn or
+            explore my work on GitHub.
           </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/vihangi-sandakirani"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-stone-950 font-semibold text-sm sm:text-base transition-all duration-200 shadow-[0_0_25px_rgba(251,191,36,0.28)]"
+            >
+              <FaLinkedinIn className="w-4 h-4" />
+              <span>Connect on LinkedIn</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://github.com/sandakirani"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/15 hover:border-amber-300/40 font-medium text-sm sm:text-base transition-all duration-200"
+            >
+              <FaGithub className="w-4 h-4" />
+              <span>Explore GitHub</span>
+            </a>
+          </div>
         </div>
-      </footer>
 
-      {/* Copyright Strip */}
-      <div
-        className="
-          w-full 
-          bg-gradient-to-r from-black via-gray-950 to-black
-          text-gray-500 
-          text-xs sm:text-sm 
-          text-center 
-          py-4
-          border-t border-white/5
-        "
-      >
-        <div className="max-w-screen-xl mx-auto px-4">
-          <p>
-            © {new Date().getFullYear()} Vihangi Sandakirani. 
-            <span className="hidden sm:inline"> All Rights Reserved.</span>
-            <span className="inline sm:hidden"> All Rights Reserved.</span>
-          </p>
-          <p className="text-[10px] text-white/20 mt-1">
-            Designed with ❤️ for AI & UI/UX
-          </p>
+        {/* Bottom Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-white/5">
+          <div className="text-center sm:text-left">
+            <p className="text-sm font-medium text-stone-300">
+              Vihangi Sandakirani
+            </p>
+            <p className="text-xs text-stone-500 mt-1">
+              © {new Date().getFullYear()} All rights reserved. Built with
+              React, Tailwind CSS &amp; Three.js.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-stone-300 hover:text-amber-300 hover:border-amber-300/40 hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </>
+    </footer>
   );
 }

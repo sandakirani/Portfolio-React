@@ -1,171 +1,192 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import logo from "../assets/logo.png";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "services", label: "Services" },
+  { id: "projects", label: "Projects" },
+  { id: "certificates", label: "Awards" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const scrollTop = window.scrollY;
+      setIsScrolled(scrollTop > 20);
+
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
+
+      // Update active nav item based on scroll position
+      const scrollPosition = scrollTop + 140;
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const sectionEl = document.getElementById(navItems[i].id);
+        if (sectionEl && sectionEl.offsetTop <= scrollPosition) {
+          setActiveSection(navItems[i].id);
+          break;
+        }
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (id: string) => {
     setIsMobileMenuOpen(false);
-    if (location.pathname === "/") {
+    const isOnHome = location.pathname === "/" || location.pathname === "/home";
+
+    if (isOnHome) {
       const element = document.getElementById(id);
       if (element) {
-        const yOffset = 80;
-        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({ top: y, behavior: "smooth" });
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     } else {
-      navigate("/home", { state: { scrollTo: id } });
+      navigate("/", { state: { scrollTo: id } });
     }
   };
 
-  const navItems = [
-    "home",
-    "about",
-    "skills",
-    "services",
-    "projects",
-    "contact",
-  ];
-
   return (
     <>
-      {/* Header */}
-      <div
-        className={`
-          fixed top-0 left-0 w-full z-50 
-          transition-all duration-500 ease-out
-          ${isScrolled 
-            ? "bg-black/80 backdrop-blur-xl border-b border-white/10 shadow-2xl py-3" 
-            : "bg-black/40 backdrop-blur-md border-b border-white/5 py-5"
-          }
-        `}
+      <header
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          isScrolled
+            ? "bg-[#09090b]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)] py-3"
+            : "bg-transparent py-5"
+        }`}
       >
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex justify-between items-center">
-            {/* Logo and Name */}
-            <div className="flex items-center gap-3 group cursor-pointer" onClick={() => scrollToSection("home")}>
-              {/* Animated logo container */}
+            {/* Brand Logo */}
+            <button
+              type="button"
+              onClick={() => scrollToSection("home")}
+              className="flex items-center gap-3 group text-left focus:outline-none"
+            >
               <div className="relative">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-teal-400 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md"></div>
-                <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-white/30 bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center shadow-lg overflow-hidden">
+                <div className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-amber-300 to-yellow-500 opacity-30 group-hover:opacity-80 blur-sm transition-opacity duration-300" />
+                <div className="relative w-10 h-10 rounded-full border border-white/20 bg-white/5 overflow-hidden shadow-md">
                   <img
                     src={logo}
-                    alt="logo"
-                    className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-110"
+                    alt="Vihangi Sandakirani logo"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
               </div>
-              
-              {/* Animated text */}
-              <div className="overflow-hidden">
-                <span className="text-white text-base sm:text-lg md:text-xl font-['Playfair_Display'] font-bold tracking-wide cursor-pointer relative">
-                  SANDAKIRANI
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-teal-400 to-blue-500 group-hover:w-full transition-all duration-500"></span>
+              <div className="flex flex-col">
+                <span className="text-white text-base sm:text-lg font-['Playfair_Display'] font-bold tracking-wide leading-none">
+                  Sandakirani
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-amber-300/80 font-medium mt-1">
+                  AI • UI/UX • 3D
                 </span>
               </div>
-            </div>
+            </button>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1 lg:gap-2">
-              {navItems.map((section) => (
-                <button
-                  key={section}
-                  onClick={() => scrollToSection(section)}
-                  className="relative group px-3 lg:px-4 py-2 text-white/80 hover:text-white text-sm lg:text-base font-medium transition-all duration-300"
-                >
-                  <span className="relative z-10">
-                    {section.charAt(0).toUpperCase() + section.slice(1)}
-                  </span>
-                  
-                  {/* Hover background effect */}
-                  <span className="absolute inset-0 rounded-lg bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-                  
-                  {/* Bottom line animation */}
-                  <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-teal-400 to-blue-500 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
-                </button>
-              ))}
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-md"
+            >
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    className={`relative px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "text-stone-950 bg-gradient-to-r from-amber-300 to-yellow-400 shadow-sm"
+                        : "text-stone-300 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Desktop CTA */}
+            <div className="hidden lg:flex items-center">
+              <a
+                href="https://www.linkedin.com/in/vihangi-sandakirani"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/5 hover:bg-amber-400/15 text-amber-300 border border-amber-400/30 hover:border-amber-300/60 transition-all duration-200"
+              >
+                Connect
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Toggle */}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden text-white p-2 rounded-lg bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
-              aria-label="Toggle menu"
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="md:hidden text-white p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
-        {/* Animated gradient border bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-400/30 to-transparent"></div>
-      </div>
+        {/* Scroll Progress Bar */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 transition-all duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Navigation Drawer */}
       <div
-        className={`
-          fixed top-[72px] left-0 right-0 z-40
-          transform transition-all duration-500 ease-out
-          ${isMobileMenuOpen 
-            ? "opacity-100 translate-y-0 pointer-events-auto" 
-            : "opacity-0 -translate-y-full pointer-events-none"
-          }
-        `}
+        className={`fixed inset-x-0 top-[68px] z-40 md:hidden transition-all duration-300 ${
+          isMobileMenuOpen
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-4 pointer-events-none"
+        }`}
       >
-        <div className="bg-black/95 backdrop-blur-xl border-b border-white/10 shadow-2xl">
-          <div className="max-w-screen-2xl mx-auto px-6 py-6">
-            <div className="flex flex-col gap-3">
-              {navItems.map((section, index) => (
+        <div className="mx-4 rounded-2xl bg-[#111115]/95 backdrop-blur-xl border border-white/10 shadow-2xl p-4">
+          <nav className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
                 <button
-                  key={section}
-                  onClick={() => scrollToSection(section)}
-                  className={`
-                    group relative px-4 py-3 text-white/80 hover:text-white text-base font-medium
-                    transition-all duration-300 rounded-lg hover:bg-white/5
-                    transform hover:translate-x-2
-                  `}
-                  style={{
-                    transitionDelay: `${index * 50}ms`,
-                  }}
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors text-left ${
+                    isActive
+                      ? "bg-amber-400/15 text-amber-300 border border-amber-400/30"
+                      : "text-stone-300 hover:text-white hover:bg-white/5"
+                  }`}
                 >
-                  <span className="flex items-center gap-3">
-                    <span className="w-1 h-1 rounded-full bg-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-                    {section.charAt(0).toUpperCase() + section.slice(1)}
-                  </span>
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  )}
                 </button>
-              ))}
-            </div>
-            
-            {/* Mobile menu decorative elements */}
-            <div className="mt-6 pt-4 border-t border-white/10">
-              <p className="text-white/30 text-xs text-center">
-                Let's create something amazing
-              </p>
-            </div>
-          </div>
+              );
+            })}
+          </nav>
         </div>
       </div>
-
-      {/* Scroll progress indicator */}
-      <div 
-        className="fixed top-0 left-0 z-50 h-0.5 bg-gradient-to-r from-teal-400 via-blue-500 to-purple-500 transition-all duration-300"
-        style={{
-          width: `${(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100}%`,
-        }}
-      />
     </>
   );
 }
