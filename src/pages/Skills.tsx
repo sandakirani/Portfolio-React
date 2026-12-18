@@ -1,358 +1,197 @@
-import { useRef, Suspense, useEffect, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import * as THREE from "three";
-import { useGLTF } from "@react-three/drei";
-import { ExternalLink } from "lucide-react";
+import { useState, type ComponentType } from "react";
+import {
+  Database,
+  BarChart3,
+  Sigma,
+  Bot,
+  AppWindow,
+} from "lucide-react";
+import { FaJava } from "react-icons/fa";
+import {
+  SiPython,
+  SiSharp,
+  SiC,
+  SiPhp,
+  SiJavascript,
+  SiTypescript,
+  SiKotlin,
+  SiReact,
+  SiHtml5,
+  SiCss3,
+  SiTailwindcss,
+  SiSpringboot,
+  SiNodedotjs,
+  SiExpress,
+  SiFlask,
+  SiMysql,
+  SiMongodb,
+  SiPostgresql,
+  SiSqlite,
+  SiNumpy,
+  SiPandas,
+  SiTensorflow,
+  SiKeras,
+  SiScikitlearn,
+  SiOpencv,
+  SiMediapipe,
+  SiPostman,
+  SiGit,
+  SiGithub,
+  SiAndroidstudio,
+  SiIntellijidea,
+  SiGooglecolab,
+  SiFigma,
+  SiCanva,
+  SiBlender,
+  SiAdobephotoshop,
+  SiAdobeillustrator,
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 import SectionHeader from "../components/SectionHeader";
-import "./Skills.css";
+
+type FilterGroup =
+  | "all"
+  | "languages"
+  | "web-mobile"
+  | "ai-data"
+  | "databases"
+  | "design-tools";
 
 interface SkillItem {
   name: string;
-  path: string;
-  position: [number, number, number];
-  url: string;
+  tag: string;
+  group: Exclude<FilterGroup, "all">;
+  icon: ComponentType<{ className?: string }>;
 }
 
-type CategoryKey = "frontend" | "backend" | "database" | "tools" | "version";
+const SKILLS: SkillItem[] = [
+  // Languages
+  { name: "Python", tag: "Language", group: "languages", icon: SiPython },
+  { name: "Java", tag: "Language", group: "languages", icon: FaJava },
+  { name: "JavaScript", tag: "Language", group: "languages", icon: SiJavascript },
+  { name: "TypeScript", tag: "Language", group: "languages", icon: SiTypescript },
+  { name: "C#", tag: "Language", group: "languages", icon: SiSharp },
+  { name: "C", tag: "Language", group: "languages", icon: SiC },
+  { name: "Kotlin", tag: "Language", group: "languages", icon: SiKotlin },
+  { name: "PHP", tag: "Language", group: "languages", icon: SiPhp },
 
-const SKILL_CATEGORIES: Record<
-  CategoryKey,
-  { label: string; items: SkillItem[] }
-> = {
-  frontend: {
-    label: "Frontend",
-    items: [
-      {
-        name: "React",
-        path: "/model/react-draco.glb",
-        position: [-10, 0, 0],
-        url: "https://react.dev/",
-      },
-      {
-        name: "HTML5",
-        path: "/model/html-draco.glb",
-        position: [-6, 0, 0],
-        url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
-      },
-      {
-        name: "CSS3",
-        path: "/model/css-draco.glb",
-        position: [-2, 0, 0],
-        url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
-      },
-      {
-        name: "JavaScript",
-        path: "/model/js-draco.glb",
-        position: [2, 0, 0],
-        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-      },
-      {
-        name: "Tailwind CSS",
-        path: "/model/tailwind-draco.glb",
-        position: [6, 0, 0],
-        url: "https://tailwindcss.com/",
-      },
-      {
-        name: "Expo",
-        path: "/model/expo-draco.glb",
-        position: [10, 0, 0],
-        url: "https://expo.dev/",
-      },
-    ],
-  },
-  backend: {
-    label: "Backend",
-    items: [
-      {
-        name: "C# / .NET",
-        path: "/model/csharp-draco.glb",
-        position: [-6, 0, 0],
-        url: "https://learn.microsoft.com/en-us/dotnet/csharp/",
-      },
-      {
-        name: "PHP",
-        path: "/model/php-draco.glb",
-        position: [-2, 0, 0],
-        url: "https://www.php.net/",
-      },
-      {
-        name: "Kotlin",
-        path: "/model/kotlin-draco.glb",
-        position: [2, 0, 0],
-        url: "https://kotlinlang.org/",
-      },
-      {
-        name: "Python",
-        path: "/model/python-draco.glb",
-        position: [6, 0, 0],
-        url: "https://www.python.org/",
-      },
-    ],
-  },
-  database: {
-    label: "Databases",
-    items: [
-      {
-        name: "MongoDB",
-        path: "/model/mongodb-draco.glb",
-        position: [-2.5, 0, 0],
-        url: "https://www.mongodb.com/",
-      },
-      {
-        name: "SQLite",
-        path: "/model/sQlite-draco.glb",
-        position: [2.5, 0, 0],
-        url: "https://www.sqlite.org/",
-      },
-    ],
-  },
-  tools: {
-    label: "Tools & Design",
-    items: [
-      {
-        name: "Android Studio",
-        path: "/model/android-draco.glb",
-        position: [-10, 2, 0],
-        url: "https://developer.android.com/studio",
-      },
-      {
-        name: "VS Code",
-        path: "/model/vscode-draco.glb",
-        position: [-6, 2, 0],
-        url: "https://code.visualstudio.com/",
-      },
-      {
-        name: "Visual Studio",
-        path: "/model/vs-draco.glb",
-        position: [-2, 2, 0],
-        url: "https://visualstudio.microsoft.com/",
-      },
-      {
-        name: "Postman",
-        path: "/model/postman-draco.glb",
-        position: [2, 2, 0],
-        url: "https://www.postman.com/",
-      },
-      {
-        name: "MATLAB",
-        path: "/model/matlab-draco.glb",
-        position: [6, 2, 0],
-        url: "https://www.mathworks.com/products/matlab.html",
-      },
-      {
-        name: "Blender",
-        path: "/model/blender-draco.glb",
-        position: [10, 2, 0],
-        url: "https://www.blender.org/",
-      },
-      {
-        name: "Figma",
-        path: "/model/figma-draco.glb",
-        position: [-6, -2.5, 0],
-        url: "https://www.figma.com/",
-      },
-      {
-        name: "Canva",
-        path: "/model/canva-draco.glb",
-        position: [-2, -2.5, 0],
-        url: "https://www.canva.com/",
-      },
-      {
-        name: "Photoshop",
-        path: "/model/ps-draco.glb",
-        position: [2, -2.5, 0],
-        url: "https://www.adobe.com/products/photoshop.html",
-      },
-      {
-        name: "Unity",
-        path: "/model/unity.glb",
-        position: [6, -2.5, 0],
-        url: "https://unity.com/",
-      },
-    ],
-  },
-  version: {
-    label: "Version Control",
-    items: [
-      {
-        name: "Git & GitHub",
-        path: "/model/git-draco.glb",
-        position: [0, 0, 0],
-        url: "https://github.com",
-      },
-    ],
-  },
-};
+  // Web & Mobile
+  { name: "React.js", tag: "Frontend", group: "web-mobile", icon: SiReact },
+  { name: "Tailwind CSS", tag: "Frontend", group: "web-mobile", icon: SiTailwindcss },
+  { name: "HTML", tag: "Frontend", group: "web-mobile", icon: SiHtml5 },
+  { name: "CSS", tag: "Frontend", group: "web-mobile", icon: SiCss3 },
+  { name: "Spring Boot", tag: "Backend", group: "web-mobile", icon: SiSpringboot },
+  { name: "Node.js", tag: "Backend", group: "web-mobile", icon: SiNodedotjs },
+  { name: "Express.js", tag: "Backend", group: "web-mobile", icon: SiExpress },
+  { name: "Flask", tag: "Backend", group: "web-mobile", icon: SiFlask },
+  { name: "React Native", tag: "Mobile", group: "web-mobile", icon: SiReact },
 
-function Model({
-  path,
-  position,
-  url,
-  isHovered,
-  onHoverChange,
-}: {
-  path: string;
-  position: [number, number, number];
-  url: string;
-  isHovered: boolean;
-  onHoverChange: (hovered: boolean) => void;
-}) {
-  const groupRef = useRef<THREE.Group>(null);
-  const { scene } = useGLTF(path);
+  // AI, ML & Data
+  { name: "TensorFlow", tag: "Machine Learning", group: "ai-data", icon: SiTensorflow },
+  { name: "Keras", tag: "Machine Learning", group: "ai-data", icon: SiKeras },
+  { name: "scikit-learn", tag: "Machine Learning", group: "ai-data", icon: SiScikitlearn },
+  { name: "OpenCV", tag: "Computer Vision", group: "ai-data", icon: SiOpencv },
+  { name: "MediaPipe", tag: "Computer Vision", group: "ai-data", icon: SiMediapipe },
+  { name: "NumPy", tag: "Data Science", group: "ai-data", icon: SiNumpy },
+  { name: "pandas", tag: "Data Science", group: "ai-data", icon: SiPandas },
+  { name: "Matplotlib", tag: "Visualisation", group: "ai-data", icon: BarChart3 },
+  { name: "MATLAB", tag: "Numerical Computing", group: "ai-data", icon: Sigma },
 
-  useEffect(() => {
-    const box = new THREE.Box3().setFromObject(scene);
-    const center = new THREE.Vector3();
-    box.getCenter(center);
-    scene.position.sub(center);
-  }, [scene]);
+  // Databases
+  { name: "MySQL", tag: "Database", group: "databases", icon: SiMysql },
+  { name: "PostgreSQL", tag: "Database", group: "databases", icon: SiPostgresql },
+  { name: "MongoDB", tag: "Database", group: "databases", icon: SiMongodb },
+  { name: "SQLite", tag: "Database", group: "databases", icon: SiSqlite },
+  { name: "Microsoft SQL Server", tag: "Database", group: "databases", icon: Database },
 
-  useFrame(() => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y += isHovered ? 0.025 : 0.01;
-      const targetScale = isHovered ? 1.18 : 1;
-      groupRef.current.scale.lerp(
-        new THREE.Vector3(targetScale, targetScale, targetScale),
-        0.12
-      );
-    }
-  });
+  // Design & Tools
+  { name: "Figma", tag: "UI / UX Design", group: "design-tools", icon: SiFigma },
+  { name: "Blender", tag: "3D Design", group: "design-tools", icon: SiBlender },
+  { name: "Canva", tag: "Design", group: "design-tools", icon: SiCanva },
+  { name: "Photoshop (basic)", tag: "Design", group: "design-tools", icon: SiAdobephotoshop },
+  { name: "Adobe Illustrator (basic)", tag: "Design", group: "design-tools", icon: SiAdobeillustrator },
+  { name: "Git", tag: "Version Control", group: "design-tools", icon: SiGit },
+  { name: "GitHub", tag: "Collaboration", group: "design-tools", icon: SiGithub },
+  { name: "Postman", tag: "API Testing", group: "design-tools", icon: SiPostman },
+  { name: "PyAutoGUI", tag: "Automation", group: "design-tools", icon: Bot },
+  { name: "Visual Studio Code", tag: "IDE", group: "design-tools", icon: VscVscode },
+  { name: "Visual Studio", tag: "IDE", group: "design-tools", icon: AppWindow },
+  { name: "IntelliJ IDEA", tag: "IDE", group: "design-tools", icon: SiIntellijidea },
+  { name: "Android Studio", tag: "IDE", group: "design-tools", icon: SiAndroidstudio },
+  { name: "Google Colab", tag: "Notebooks", group: "design-tools", icon: SiGooglecolab },
+];
 
-  return (
-    <group
-      ref={groupRef}
-      position={position}
-      onClick={() => window.open(url, "_blank", "noopener,noreferrer")}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        document.body.style.cursor = "pointer";
-        onHoverChange(true);
-      }}
-      onPointerOut={() => {
-        document.body.style.cursor = "default";
-        onHoverChange(false);
-      }}
-    >
-      <primitive object={scene} />
-    </group>
-  );
-}
+const FILTERS: { key: FilterGroup; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "languages", label: "Languages" },
+  { key: "web-mobile", label: "Web & Mobile" },
+  { key: "ai-data", label: "AI & Data" },
+  { key: "databases", label: "Databases" },
+  { key: "design-tools", label: "Design & Tools" },
+];
 
 export default function Skills() {
-  const [category, setCategory] = useState<CategoryKey>("frontend");
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [activeGroup, setActiveGroup] = useState<FilterGroup>("all");
 
-  const currentCategory = SKILL_CATEGORIES[category];
-
-  useEffect(() => {
-    return () => {
-      document.body.style.cursor = "default";
-    };
-  }, [category]);
+  const visibleSkills =
+    activeGroup === "all"
+      ? SKILLS
+      : SKILLS.filter((item) => item.group === activeGroup);
 
   return (
     <section
       id="skills"
-      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 text-white"
+      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-10 text-white"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Technical Stack"
-          title="Skills &amp; Interactive 3D Toolkit"
-          subtitle="Select a discipline below to inspect the technologies I work with—click any 3D badge or tag to view documentation."
+          title="Skills &amp; Technologies"
+          subtitle="Core languages, frameworks, AI/ML libraries, databases, and design tools I build with."
         />
 
-        {/* Category Filter Pills */}
-        <div
-          className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8"
-          data-aos="fade-up"
-        >
-          {(Object.keys(SKILL_CATEGORIES) as CategoryKey[]).map((key) => {
-            const isActive = category === key;
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
+          {FILTERS.map((tab) => {
+            const isActive = activeGroup === tab.key;
             return (
               <button
-                key={key}
+                key={tab.key}
                 type="button"
-                onClick={() => {
-                  setHoveredSkill(null);
-                  setCategory(key);
-                }}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                onClick={() => setActiveGroup(tab.key)}
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-gradient-to-r from-amber-300 to-yellow-400 text-stone-950 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
-                    : "bg-white/[0.04] text-stone-300 border border-white/10 hover:bg-white/[0.08] hover:text-white"
+                    ? "bg-amber-300 text-stone-950"
+                    : "text-stone-300 border border-white/15 hover:border-amber-300/50 hover:text-white"
                 }`}
               >
-                {SKILL_CATEGORIES[key].label}
+                {tab.label}
               </button>
             );
           })}
         </div>
 
-        {/* 3D Canvas Showcase Card */}
-        <div
-          className="relative rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-md overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
-          data-aos="fade-up"
-        >
-          {/* Subtle top header inside card */}
-          <div className="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-white/5 bg-white/[0.02]">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-xs sm:text-sm font-medium text-stone-300">
-                {currentCategory.label} —{" "}
-                <span className="text-amber-300">
-                  {hoveredSkill ?? `${currentCategory.items.length} Technologies`}
-                </span>
-              </span>
-            </div>
-            <span className="text-[11px] uppercase tracking-widest text-stone-500 hidden sm:inline">
-              Interactive 3D View
-            </span>
-          </div>
-
-          <div className="skill-box">
-            <Canvas camera={{ position: [0, 0.5, 68], fov: 11 }}>
-              <ambientLight intensity={1.7} />
-              <directionalLight position={[4, 10, 6]} intensity={1.2} />
-              <directionalLight position={[-4, -6, 4]} intensity={0.4} />
-              <Suspense fallback={null}>
-                {currentCategory.items.map((item) => (
-                  <Model
-                    key={`${category}-${item.name}`}
-                    path={item.path}
-                    position={item.position}
-                    url={item.url}
-                    isHovered={hoveredSkill === item.name}
-                    onHoverChange={(hovered) =>
-                      setHoveredSkill(hovered ? item.name : null)
-                    }
-                  />
-                ))}
-              </Suspense>
-            </Canvas>
-          </div>
-
-          {/* Clickable Technology Legend Pills */}
-          <div className="px-5 sm:px-8 py-5 border-t border-white/5 bg-white/[0.02] flex flex-wrap justify-center gap-2.5">
-            {currentCategory.items.map((item) => (
-              <a
+        {/* Clean Symmetrical Grid (No category headers, crisp typography) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 sm:gap-x-8 gap-y-5">
+          {visibleSkills.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
                 key={item.name}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={() => setHoveredSkill(item.name)}
-                onMouseLeave={() => setHoveredSkill(null)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 border ${
-                  hoveredSkill === item.name
-                    ? "bg-amber-400/20 text-amber-200 border-amber-300/50 scale-105"
-                    : "bg-white/[0.04] text-stone-300 border-white/10 hover:border-amber-300/40 hover:text-white"
-                }`}
+                className="group flex items-center gap-3.5 pb-4 border-b border-white/10 hover:border-amber-400/60 transition-colors"
               >
-                <span>{item.name}</span>
-                <ExternalLink className="w-3 h-3 opacity-60" />
-              </a>
-            ))}
-          </div>
+                <div className="w-9 h-9 rounded-full border border-white/10 group-hover:border-amber-300/50 flex items-center justify-center text-amber-300 shrink-0 transition-colors">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm sm:text-[15px] font-semibold text-white truncate">
+                    {item.name}
+                  </p>
+                  <p className="text-xs text-stone-400 truncate">{item.tag}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

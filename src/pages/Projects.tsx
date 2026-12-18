@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaFigma } from "react-icons/fa";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
@@ -147,19 +148,19 @@ function ProjectMedia({ proj }: { proj: ProjectItem }) {
 
   if (proj.frame === "browser" && proj.image) {
     return (
-      <div className="rounded-xl overflow-hidden border border-white/10 bg-[#111115]">
-        <div className="bg-zinc-800/80 px-3 py-2 flex items-center gap-1.5 border-b border-white/5">
+      <div className="rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+        <div className="bg-zinc-900/90 px-3 py-2 flex items-center gap-1.5 border-b border-white/5">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-          <div className="ml-2 flex-1 bg-zinc-900/70 rounded px-2 py-0.5 text-[10px] text-stone-400 truncate">
+          <div className="ml-2 flex-1 bg-zinc-950/70 rounded px-2 py-0.5 text-[10px] text-stone-400 truncate">
             {proj.title.toLowerCase().replace(/\s+/g, "-")}.figma
           </div>
         </div>
         <img
           src={proj.image}
           alt={proj.title}
-          className="w-full h-44 object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-48 object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
       </div>
     );
@@ -167,8 +168,8 @@ function ProjectMedia({ proj }: { proj: ProjectItem }) {
 
   if (proj.frame === "mobile" && proj.image) {
     return (
-      <div className="h-52 flex items-center justify-center bg-gradient-to-b from-white/[0.03] to-transparent rounded-xl border border-white/5 p-3">
-        <div className="relative h-full aspect-[9/16] rounded-[1.5rem] bg-zinc-900 p-1.5 border border-white/15 shadow-xl overflow-hidden">
+      <div className="h-56 flex items-center justify-center rounded-xl border border-white/10 p-3">
+        <div className="relative h-full aspect-[9/16] rounded-[1.5rem] bg-zinc-900 p-1.5 border border-white/15 shadow-2xl overflow-hidden">
           <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-12 h-2.5 bg-black rounded-full z-10" />
           <img
             src={proj.image}
@@ -182,34 +183,34 @@ function ProjectMedia({ proj }: { proj: ProjectItem }) {
 
   if (proj.frame === "video" && proj.video) {
     return (
-      <div className="rounded-xl overflow-hidden border border-white/10 bg-black">
+      <div className="rounded-xl overflow-hidden border border-white/10 shadow-2xl">
         <video
           src={proj.video}
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-52 object-cover"
+          className="w-full h-56 object-cover"
         />
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl overflow-hidden border border-white/10 bg-[#111115]">
+    <div className="rounded-xl overflow-hidden border border-white/10 shadow-2xl">
       {link ? (
         <a href={link} target="_blank" rel="noopener noreferrer" className="block">
           <img
             src={proj.image}
             alt={proj.title}
-            className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </a>
       ) : (
         <img
           src={proj.image}
           alt={proj.title}
-          className="w-full h-52 object-cover"
+          className="w-full h-56 object-cover"
         />
       )}
     </div>
@@ -236,11 +237,8 @@ export default function Projects() {
           subtitle="A curated mix of UI/UX product designs, computer vision &amp; 3D prototypes, and full-stack software systems."
         />
 
-        {/* Filter Bar */}
-        <div
-          className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10 sm:mb-12"
-          data-aos="fade-up"
-        >
+        {/* Animated Filter Bar */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12 sm:mb-14">
           {FILTERS.map((filter) => {
             const isActive = activeFilter === filter.key;
             return (
@@ -248,86 +246,100 @@ export default function Projects() {
                 key={filter.key}
                 type="button"
                 onClick={() => setActiveFilter(filter.key)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                className={`relative px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-gradient-to-r from-amber-300 to-yellow-400 text-stone-950 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
-                    : "bg-white/[0.04] text-stone-300 border border-white/10 hover:bg-white/[0.08] hover:text-white"
+                    ? "text-stone-950"
+                    : "text-stone-400 border border-white/10 hover:text-white"
                 }`}
               >
-                {filter.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="activeProjectFilter"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 shadow-[0_0_20px_rgba(251,191,36,0.28)]"
+                  />
+                )}
+                <span className="relative z-10">{filter.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Responsive Grid */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-          data-aos="fade-up"
+        {/* Open Gallery Grid (No heavy card box backgrounds) */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
         >
-          {visibleProjects.map((proj) => (
-            <article
-              key={proj.id}
-              className="group flex flex-col justify-between bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400/40 hover:bg-white/[0.05] shadow-[0_12px_32px_rgba(0,0,0,0.3)]"
-            >
-              <div>
-                <ProjectMedia proj={proj} />
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((proj) => (
+              <motion.article
+                layout
+                key={proj.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.25 }}
+                className="group flex flex-col justify-between pb-6 border-b border-white/10 hover:border-amber-400/50 transition-colors"
+              >
+                <div>
+                  <ProjectMedia proj={proj} />
 
-                <div className="mt-5">
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-amber-300">
-                    {proj.category}
-                  </span>
-                  <h3 className="text-lg font-bold text-white mt-1 mb-2 tracking-tight">
-                    {proj.title}
-                  </h3>
-                  <p className="text-sm text-stone-400 leading-relaxed line-clamp-2 mb-4">
-                    {proj.description}
-                  </p>
+                  <div className="mt-5">
+                    <span className="text-[11px] font-semibold uppercase tracking-widest text-amber-300">
+                      {proj.category}
+                    </span>
+                    <h3 className="text-lg sm:text-xl font-bold text-white mt-1 mb-2 tracking-tight group-hover:text-amber-100 transition-colors">
+                      {proj.title}
+                    </h3>
+                    <p className="text-sm text-stone-400 leading-relaxed line-clamp-2 mb-4">
+                      {proj.description}
+                    </p>
 
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {proj.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs text-amber-200 bg-amber-400/10 border border-amber-400/20 px-2.5 py-0.5 rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {proj.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-xs text-amber-200/90 border border-amber-400/20 px-2.5 py-0.5 rounded-full"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {(proj.figma || proj.github) && (
-                <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                  {proj.figma && (
-                    <a
-                      href={proj.figma}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors"
-                    >
-                      <FaFigma className="w-4 h-4" />
-                      <span>View Figma Design</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  {proj.github && (
-                    <a
-                      href={proj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors"
-                    >
-                      <FaGithub className="w-4 h-4" />
-                      <span>Source on GitHub</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
+                {(proj.figma || proj.github) && (
+                  <div className="pt-2 flex items-center justify-between">
+                    {proj.figma && (
+                      <a
+                        href={proj.figma}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors"
+                      >
+                        <FaFigma className="w-4 h-4" />
+                        <span>View Figma Design</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    {proj.github && (
+                      <a
+                        href={proj.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors"
+                      >
+                        <FaGithub className="w-4 h-4" />
+                        <span>Source on GitHub</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

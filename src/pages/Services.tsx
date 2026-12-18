@@ -14,7 +14,7 @@ const services = [
     description:
       "Developing, training, and optimizing computer vision and machine learning pipelines for real-time applications and virtual try-on systems.",
     icon: Brain,
-    tags: ["Python", "TensorFlow", "PyTorch", "OpenCV", "MediaPipe"],
+    tags: ["Python", "TensorFlow", "Keras", "OpenCV", "MediaPipe"],
   },
   {
     title: "UI / UX Design",
@@ -31,18 +31,18 @@ const services = [
     tags: ["React.js", "TypeScript", "Tailwind CSS"],
   },
   {
-    title: "3D Design & Interactive Web",
+    title: "3D & Interactive Visuals",
     description:
-      "Crafting optimized 3D assets, motion rigs, and interactive WebGL/Three.js scenes tailored for modern browsers and apps.",
+      "Crafting expressive 3D assets, character motion rigs, and interactive visual experiences tailored for modern apps and digital storytelling.",
     icon: Box,
-    tags: ["Blender", "Three.js", "3D Modeling", "Unity"],
+    tags: ["Blender", "3D Modeling", "Motion Rigging"],
   },
   {
     title: "Mobile App Development",
     description:
       "Engineering native Android and cross-platform mobile applications with clean local persistence and responsive layouts.",
     icon: Smartphone,
-    tags: ["Kotlin", "Android Studio", "React Native", "Expo"],
+    tags: ["Kotlin", "Android Studio", "React Native"],
   },
   {
     title: "Algorithmic Problem Solving",
@@ -66,8 +66,9 @@ export default function Services() {
           subtitle="Multidisciplinary capabilities spanning intelligent systems, visual product design, and full-stack software delivery."
         />
 
+        {/* Open Architectural Grid (Top hairline accent, no card box backgrounds) */}
         <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12"
           data-aos="fade-up"
         >
           {services.map((service) => {
@@ -75,27 +76,28 @@ export default function Services() {
             return (
               <div
                 key={service.title}
-                className="group relative flex flex-col justify-between bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400/40 hover:bg-white/[0.05] shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+                className="group flex flex-col justify-between border-t border-white/15 hover:border-amber-400/70 pt-7 transition-colors duration-300"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-300 mb-5 group-hover:scale-105 group-hover:bg-amber-400/20 transition-all duration-300">
-                    <Icon className="w-6 h-6" />
+                  <div className="flex items-center gap-3.5 mb-4">
+                    <div className="w-10 h-10 rounded-full border border-amber-400/30 flex items-center justify-center text-amber-300 group-hover:bg-amber-400 group-hover:text-stone-950 transition-all duration-300">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                      {service.title}
+                    </h3>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2.5 tracking-tight">
-                    {service.title}
-                  </h3>
-
-                  <p className="text-sm text-stone-300/90 leading-relaxed mb-6">
+                  <p className="text-sm text-stone-300/90 leading-relaxed mb-5">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                <div className="flex flex-wrap gap-2">
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-400/10 text-amber-200 border border-amber-400/20"
+                      className="px-2.5 py-0.5 rounded-full text-xs font-medium text-amber-200/90 border border-amber-400/20"
                     >
                       {tag}
                     </span>

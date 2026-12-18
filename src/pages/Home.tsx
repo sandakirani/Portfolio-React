@@ -21,6 +21,13 @@ const roles = [
   "3D & Creative Technologist",
 ];
 
+const highlights = [
+  { label: "Academic Focus", value: "Electronic & CS (4th Yr)" },
+  { label: "Selected Projects", value: "9+ Systems & Interfaces" },
+  { label: "Recent Honor", value: "IEEE SDG Sprints Winner" },
+  { label: "Core Craft", value: "AI • UI/UX • Motion" },
+];
+
 export default function HomePage() {
   const location = useLocation();
 
@@ -48,11 +55,11 @@ export default function HomePage() {
   };
 
   return (
-    <div className="main-container bg-[#09090b] text-stone-100 min-h-screen w-full overflow-x-hidden relative">
-      {/* Subtle Ambient Background */}
+    <div className="main-container bg-[#09090b] text-stone-100 min-h-screen w-full overflow-x-clip relative">
+      {/* Subtle Ambient Light (No boxed overlays) */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] rounded-full bg-amber-500/[0.06] blur-[140px]" />
-        <div className="absolute top-1/3 -right-32 w-[420px] h-[420px] rounded-full bg-yellow-300/[0.04] blur-[130px]" />
+        <div className="absolute -top-48 left-1/4 w-[520px] h-[520px] rounded-full bg-amber-500/[0.06] blur-[150px]" />
+        <div className="absolute top-1/2 -right-32 w-[420px] h-[420px] rounded-full bg-yellow-300/[0.04] blur-[140px]" />
       </div>
 
       <Header />
@@ -60,14 +67,12 @@ export default function HomePage() {
       {/* Hero Section */}
       <section
         id="home"
-        className="relative z-10 min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-grid-pattern"
+        className="relative z-10 min-h-screen flex flex-col justify-center pt-28 pb-12 sm:pt-32 sm:pb-16 px-4 sm:px-6 lg:px-10"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#09090b]/40 to-[#09090b] pointer-events-none" />
-
-        <div className="relative max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Intro & CTA */}
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column */}
           <div className="lg:col-span-7 text-center lg:text-left hero-fade-in">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-amber-200 font-medium mb-6 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 text-xs sm:text-sm text-amber-200 font-medium mb-6">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span>Electronic &amp; Computer Science Undergraduate</span>
             </div>
@@ -83,22 +88,22 @@ export default function HomePage() {
               </span>
             </h1>
 
-            {/* Role Pills */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-2.5 mt-6">
-              {roles.map((role) => (
-                <span
-                  key={role}
-                  className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-amber-400/10 text-amber-200 border border-amber-400/25"
-                >
-                  {role}
+            {/* Clean Role Strip */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 mt-6 text-xs sm:text-sm font-medium text-amber-200/90">
+              {roles.map((role, index) => (
+                <span key={role} className="inline-flex items-center gap-4">
+                  <span>{role}</span>
+                  {index < roles.length - 1 && (
+                    <span className="w-1 h-1 rounded-full bg-amber-400/60" />
+                  )}
                 </span>
               ))}
             </div>
 
             <p className="mt-6 text-stone-300/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Bridging machine learning intelligence with human-centered UI/UX
-              design and interactive 3D experiences to build software that is
-              both powerful and intuitive.
+              design and visual craft to build software that is both powerful
+              and intuitive.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -115,7 +120,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => scrollTo("contact")}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-white border border-white/15 hover:border-amber-300/40 font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white border border-white/15 hover:border-amber-300/50 font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer"
               >
                 Get in Touch
               </button>
@@ -126,7 +131,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="p-3 rounded-full bg-white/[0.04] border border-white/10 text-stone-300 hover:text-amber-300 hover:border-amber-300/40 transition-colors"
+                  className="p-3 rounded-full border border-white/10 text-stone-300 hover:text-amber-300 hover:border-amber-300/40 transition-colors"
                 >
                   <FaLinkedinIn className="w-4 h-4" />
                 </a>
@@ -135,7 +140,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="p-3 rounded-full bg-white/[0.04] border border-white/10 text-stone-300 hover:text-amber-300 hover:border-amber-300/40 transition-colors"
+                  className="p-3 rounded-full border border-white/10 text-stone-300 hover:text-amber-300 hover:border-amber-300/40 transition-colors"
                 >
                   <FaGithub className="w-4 h-4" />
                 </a>
@@ -146,9 +151,8 @@ export default function HomePage() {
           {/* Right Column: Portrait Image */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end hero-fade-in-delay">
             <div className="relative">
-              {/* Outer Ambient Ring */}
               <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-amber-400/25 via-yellow-300/10 to-transparent blur-2xl" />
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 xl:w-[360px] xl:h-[360px] rounded-full p-1.5 bg-gradient-to-tr from-amber-300/60 via-white/15 to-yellow-500/40 shadow-[0_20px_60px_rgba(0,0,0,0.7)]">
+              <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 xl:w-[360px] xl:h-[360px] rounded-full p-1.5 bg-gradient-to-tr from-amber-300/60 via-white/15 to-yellow-500/40 shadow-[0_20px_60px_rgba(0,0,0,0.7)]">
                 <div className="w-full h-full rounded-full overflow-hidden bg-[#111115] border border-white/10">
                   <img
                     src={profileImage}
@@ -158,8 +162,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Floating Highlight Badge */}
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 sm:left-4 sm:translate-x-0 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#111115]/90 backdrop-blur-xl border border-amber-400/30 shadow-xl whitespace-nowrap">
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 sm:left-4 sm:translate-x-0 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#09090b]/95 backdrop-blur-md border border-amber-400/30 shadow-xl whitespace-nowrap">
                 <div className="w-7 h-7 rounded-lg bg-amber-400/15 flex items-center justify-center text-amber-300">
                   <Award className="w-4 h-4" />
                 </div>
@@ -174,6 +177,20 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Clean Borderless Key Highlights Bar */}
+        <div className="max-w-7xl mx-auto w-full mt-16 sm:mt-20 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {highlights.map((item) => (
+            <div key={item.label} className="text-center lg:text-left">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500 font-semibold">
+                {item.label}
+              </p>
+              <p className="text-sm sm:text-base font-semibold text-stone-200 mt-1">
+                {item.value}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 

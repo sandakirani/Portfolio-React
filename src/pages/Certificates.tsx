@@ -24,7 +24,7 @@ const certificates = [
     title: "C.E.O 2.0 All-Island Case Study Competition",
     issuedBy: "AIESEC in University of Kelaniya",
     date: "July 23, 2023",
-    highlight: "National Finalist / Participant",
+    highlight: "National Case Study",
     description:
       "Competed in the national-level C.E.O 2.0 case study challenge with Team GPA 5.0, delivering structured business and technical problem-solving.",
     link: "https://www.linkedin.com/posts/vihangi-sandakirani_celebrating-my-new-certification-activity-7096329010384683009-5vbK",
@@ -44,59 +44,59 @@ export default function Certificates() {
           subtitle="Competitions, research symposium showcases, and technical milestones."
         />
 
+        {/* Editorial Honors Ledger (Clean horizontal rows, no card boxes) */}
         <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          className="divide-y divide-white/10 border-y border-white/10"
           data-aos="fade-up"
         >
           {certificates.map((cert, index) => (
             <article
               key={cert.title}
-              className="group relative flex flex-col justify-between bg-white/[0.03] backdrop-blur-md border border-white/10 p-6 sm:p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400/40 hover:bg-white/[0.05] shadow-[0_12px_32px_rgba(0,0,0,0.3)]"
+              className="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start transition-colors"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-300">
-                    {index === 0 ? (
-                      <Trophy className="w-5 h-5" />
-                    ) : (
-                      <Award className="w-5 h-5" />
-                    )}
-                  </div>
-                  <span className="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-amber-400/10 text-amber-200 border border-amber-400/20">
-                    {cert.highlight}
-                  </span>
+              {/* Left Column: Badge & Date */}
+              <div className="lg:col-span-3 flex flex-col gap-2">
+                <div className="inline-flex items-center gap-2 w-fit px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-amber-200 border border-amber-400/25">
+                  {index === 0 ? (
+                    <Trophy className="w-3.5 h-3.5 text-amber-300" />
+                  ) : (
+                    <Award className="w-3.5 h-3.5 text-amber-300" />
+                  )}
+                  <span>{cert.highlight}</span>
                 </div>
+                <p className="flex items-center gap-1.5 text-stone-400 text-xs mt-1">
+                  <Calendar className="w-3.5 h-3.5 text-amber-300/70" />
+                  <span>{cert.date}</span>
+                </p>
+              </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug mb-3">
+              {/* Center Column: Title, Issuer & Description */}
+              <div className="lg:col-span-7">
+                <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-amber-200 transition-colors leading-snug">
                   {cert.title}
                 </h3>
-
-                <div className="space-y-1.5 mb-4 text-xs sm:text-sm">
-                  <p className="text-amber-200/90 font-medium">{cert.issuedBy}</p>
-                  <p className="flex items-center gap-1.5 text-stone-400 text-xs">
-                    <Calendar className="w-3.5 h-3.5 text-amber-300/70" />
-                    <span>{cert.date}</span>
-                  </p>
-                </div>
-
+                <p className="text-xs sm:text-sm text-amber-200/80 font-medium mt-1 mb-3">
+                  {cert.issuedBy}
+                </p>
                 <p className="text-sm text-stone-300/90 leading-relaxed">
                   {cert.description}
                 </p>
               </div>
 
-              {cert.link && (
-                <div className="pt-5 mt-6 border-t border-white/5">
+              {/* Right Column: Action */}
+              <div className="lg:col-span-2 flex lg:justify-end items-start">
+                {cert.link && (
                   <a
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-amber-400/60 text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap"
                   >
                     <span>View Credential</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                </div>
-              )}
+                )}
+              </div>
             </article>
           ))}
         </div>

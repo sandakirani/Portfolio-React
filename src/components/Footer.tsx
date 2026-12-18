@@ -31,11 +31,11 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative pt-16 pb-10 px-4 sm:px-6 lg:px-10 border-t border-white/10 bg-[#060608]">
+    <footer className="relative pt-16 pb-10 px-4 sm:px-6 lg:px-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto">
-        {/* Collaboration CTA Card */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-400/10 via-white/[0.03] to-yellow-500/10 border border-white/10 p-8 sm:p-12 text-center mb-14 shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
+        {/* Open Centered Collaboration CTA (No heavy box background) */}
+        <div className="py-10 sm:py-14 text-center max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/25 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
             Get in Touch
           </div>
 
@@ -43,10 +43,10 @@ export default function Footer() {
             Let&apos;s Build Something Intelligent
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-stone-300/90 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-stone-300/90 leading-relaxed">
             Open to AI/ML engineering internships, UI/UX design collaborations,
-            and innovative 3D web projects. Reach out directly on LinkedIn or
-            explore my work on GitHub.
+            and innovative creative software projects. Reach out directly on
+            LinkedIn or explore my work on GitHub.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -65,7 +65,7 @@ export default function Footer() {
               href="https://github.com/sandakirani"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/15 hover:border-amber-300/40 font-medium text-sm sm:text-base transition-all duration-200"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white border border-white/15 hover:border-amber-300/50 font-medium text-sm sm:text-base transition-all duration-200"
             >
               <FaGithub className="w-4 h-4" />
               <span>Explore GitHub</span>
@@ -74,14 +74,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-white/5">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 mt-6 border-t border-white/10">
           <div className="text-center sm:text-left">
             <p className="text-sm font-medium text-stone-300">
               Vihangi Sandakirani
             </p>
             <p className="text-xs text-stone-500 mt-1">
               © {new Date().getFullYear()} All rights reserved. Built with
-              React, Tailwind CSS &amp; Three.js.
+              React, Tailwind CSS &amp; Framer Motion.
             </p>
           </div>
 
@@ -96,7 +96,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-stone-300 hover:text-amber-300 hover:border-amber-300/40 hover:-translate-y-0.5 transition-all duration-200"
+                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-stone-300 hover:text-amber-300 hover:border-amber-300/40 hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <Icon className="w-4 h-4" />
                 </a>

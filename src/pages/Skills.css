@@ -1,17 +1,1 @@
-.skill-box {
-  width: 100%;
-  height: 360px;
-  position: relative;
-}
-
-@media (max-width: 992px) {
-  .skill-box {
-    height: 300px;
-  }
-}
-
-@media (max-width: 640px) {
-  .skill-box {
-    height: 240px;
-  }
-}
+/* Skills styles are handled via Tailwind and marquee utilities in src/index.css */

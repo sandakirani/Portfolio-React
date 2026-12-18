@@ -1,8 +1,9 @@
 import { User, Target, Compass, Rocket } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 
-const aboutCards = [
+const aboutItems = [
   {
+    index: "01",
     title: "Who I Am",
     icon: User,
     content: (
@@ -22,6 +23,7 @@ const aboutCards = [
     ),
   },
   {
+    index: "02",
     title: "Current Focus",
     icon: Target,
     content: (
@@ -41,6 +43,7 @@ const aboutCards = [
     ),
   },
   {
+    index: "03",
     title: "Vision",
     icon: Compass,
     content: (
@@ -55,6 +58,7 @@ const aboutCards = [
     ),
   },
   {
+    index: "04",
     title: "Mission",
     icon: Rocket,
     content: (
@@ -75,40 +79,57 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 text-white"
+      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-10 text-white"
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           eyebrow="About Me"
           title="Engineering Intelligence with Design Empathy"
-          subtitle="Combining Electronic & Computer Science fundamentals with AI/ML engineering, UI/UX craft, and 3D visual storytelling."
+          subtitle="Combining Electronic &amp; Computer Science fundamentals with AI/ML engineering and human-centered UI/UX craft."
         />
 
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
-          data-aos="fade-up"
-        >
-          {aboutCards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.title}
-                className="group relative bg-white/[0.03] backdrop-blur-md border border-white/10 p-6 sm:p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-white/[0.05] shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
-              >
-                <div className="flex items-center gap-3.5 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-300 group-hover:bg-amber-400/20 transition-colors">
-                    <Icon className="w-5 h-5" />
+        {/* Note: No data-aos transform on this grid wrapper so lg:sticky stays pinned during normal page scroll */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
+          {/* Left Column: Sticky on desktop, stays pinned while right column scrolls with page */}
+          <div className="lg:col-span-5 lg:sticky lg:top-32 pb-6 lg:pb-0 border-b border-white/10 lg:border-b-0">
+            <div className="w-12 h-0.5 bg-gradient-to-r from-amber-300 to-yellow-500 mb-5 sm:mb-6" />
+            <blockquote className="font-['Playfair_Display'] text-xl sm:text-3xl lg:text-[2rem] xl:text-4xl font-semibold text-white leading-snug">
+              &ldquo;Technology feels effortless when rigorous engineering meets
+              thoughtful human design.&rdquo;
+            </blockquote>
+            <p className="mt-4 sm:mt-6 text-sm sm:text-base text-stone-400 leading-relaxed">
+              From training real-time computer vision pipelines to prototyping
+              pixel-accurate Figma systems, I build end-to-end digital products
+              designed for clarity and real-world impact.
+            </p>
+          </div>
+
+          {/* Right Column: Natural flow (no scrollbar) with generous desktop spacing so right side scrolls past sticky left */}
+          <div className="lg:col-span-7 divide-y divide-white/10 border-t lg:border-y border-white/10">
+            {aboutItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group py-6 sm:py-8 lg:py-12 flex flex-col sm:flex-row gap-3 sm:gap-6 items-start transition-colors"
+                >
+                  <div className="flex items-center gap-3 shrink-0 sm:w-44">
+                    <span className="text-xs font-mono text-amber-300/80">
+                      {item.index}
+                    </span>
+                    <Icon className="w-4 h-4 text-amber-300/80 group-hover:text-amber-300 transition-colors" />
+                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                    {card.title}
-                  </h3>
+
+                  <p className="text-sm sm:text-base text-stone-300/90 leading-relaxed">
+                    {item.content}
+                  </p>
                 </div>
-                <p className="text-sm sm:text-base text-stone-300/90 leading-relaxed">
-                  {card.content}
-                </p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
